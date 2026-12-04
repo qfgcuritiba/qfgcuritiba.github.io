@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda — QFG Curitiba</title>
+  <meta name="description" content="Agenda de cultos, escolas e eventos da QFG Curitiba.">
+  <meta name="theme-color" content="#05070f">
+  <link rel="icon" href="imagens/logo-igreja.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header id="topo"></header>
+
+  <main>
+    <section class="pagina-topo">
+      <div class="raios" aria-hidden="true" style="position:absolute;left:50%;top:-40%;width:1200px;height:800px;transform:translateX(-50%);background:repeating-conic-gradient(from 180deg at 50% 0%,rgba(255,243,209,.06) 0deg 4deg,transparent 4deg 13deg);-webkit-mask-image:radial-gradient(ellipse 50% 60% at 50% 0%,#000,transparent 80%);mask-image:radial-gradient(ellipse 50% 60% at 50% 0%,#000,transparent 80%);pointer-events:none"></div>
+      <div class="conteudo" style="position:relative">
+        <span class="rotulo">Programação</span>
+        <h1>Nossa <span class="dourado">agenda</span></h1>
+        <p>Confira todos os nossos encontros e atividades. O calendário se atualiza sozinho a cada mês.</p>
+      </div>
+    </section>
+
+    <section class="secao" style="padding-top:10px">
+      <div class="conteudo">
+        <ul class="semana-lista revelar">
+          <li class="vidro"><b>Segunda</b><span>Projeto Jonas 18h · 1ª do mês: Oração Legendários 05h</span></li>
+          <li class="vidro"><b>Terça</b><span>Escola de Ester 20h</span></li>
+          <li class="vidro"><b>Quarta</b><span>Jejum 09h · Culto de Milagres 20h</span></li>
+          <li class="vidro"><b>Quinta</b><span>Escola Sacerdócio Real 20h</span></li>
+          <li class="vidro"><b>Sábado</b><span>Escola Bíblica 18h · Culto Inconformados 20h</span></li>
+          <li class="vidro"><b>Domingo</b><span>Culto da Família 19h · 1º: Santa Ceia · 2º: Primícias</span></li>
+        </ul>
+        <div class="vidro revelar" style="padding:clamp(14px,3vw,28px)">
+          <div class="cal-topo">
+            <button class="cal-nav" id="cal-ant" aria-label="Mês anterior">‹</button>
+            <h2 id="cal-titulo"></h2>
+            <button class="cal-nav" id="cal-prox" aria-label="Próximo mês">›</button>
+          </div>
+          <div class="calendario" id="calendario"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="rodape"></footer>
+  <script src="js/site.js"></script>
+</body>
+</html>

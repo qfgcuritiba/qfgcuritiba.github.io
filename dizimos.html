@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dízimos e Ofertas — QFG Curitiba</title>
+  <meta name="description" content="Contribua com dízimos e ofertas para a QFG Curitiba via PIX.">
+  <meta name="theme-color" content="#05070f">
+  <link rel="icon" href="imagens/logo-igreja.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header id="topo"></header>
+
+  <main>
+    <section class="pagina-topo">
+      <div class="raios" aria-hidden="true" style="position:absolute;left:50%;top:-40%;width:1200px;height:800px;transform:translateX(-50%);background:repeating-conic-gradient(from 180deg at 50% 0%,rgba(255,243,209,.06) 0deg 4deg,transparent 4deg 13deg);-webkit-mask-image:radial-gradient(ellipse 50% 60% at 50% 0%,#000,transparent 80%);mask-image:radial-gradient(ellipse 50% 60% at 50% 0%,#000,transparent 80%);pointer-events:none"></div>
+      <div class="conteudo" style="position:relative">
+        <span class="rotulo">Generosidade</span>
+        <h1>Dízimos e <span class="dourado">ofertas</span></h1>
+        <p>Deus o abençoe e o prospere poderosamente!</p>
+      </div>
+    </section>
+
+    <section class="secao" style="padding-top:10px">
+      <div class="conteudo">
+        <div class="vidro pix revelar">
+          <img src="imagens/qrcodepix.jpeg" alt="QR Code PIX — Templo Arca" data-ampliar>
+          <div>
+            <h2 style="font:700 28px var(--fonte-titulo)">Contribua via PIX</h2>
+            <dl>
+              <div><dt>Chave PIX (CNPJ)</dt><dd>68.551.769/0001-31</dd></div>
+              <div><dt>Nome</dt><dd>Templo Arca</dd></div>
+            </dl>
+            <p style="margin-bottom:22px"><button class="btn btn-ouro" id="copiar-pix" data-chave="68551769000131">Copiar chave PIX</button><span class="copiado" id="pix-copiado">Chave copiada!</span></p>
+            <p style="font-weight:600;margin-bottom:8px">Lembrete:</p>
+            <ul>
+              <li>Se for dízimo, escreva na descrição do PIX: <code>Dízimo site</code></li>
+              <li>Se for oferta, escreva na descrição do PIX: <code>Oferta site</code></li>
+            </ul>
+          </div>
+        </div>
+        <p class="centro" style="margin-top:36px;color:var(--suave);font-style:italic">“Trazei todos os dízimos à casa do tesouro… e provai-me nisto, diz o Senhor dos Exércitos.” — Malaquias 3:10</p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="rodape"></footer>
+  <script src="js/site.js"></script>
+</body>
+</html>
