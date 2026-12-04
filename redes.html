@@ -1,224 +1,46 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Redes Sociais - Igreja Quadrangular Família Global</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
-        
-        /* Cabeçalho - PADRONIZADO */
-        header {
-            width: 100%;
-            padding: 20px;
-            background-color: rgba(0,0,0,0.2);
-            margin-bottom: 0;
-        }
-        .menu-cabecalho {
-            list-style: none;
-            display: flex;
-            gap: 30px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        .menu-cabecalho a {
-            color: white;
-            text-decoration: none;
-            font-size: 0.95rem;
-            transition: color 0.3s;
-            font-weight: normal;
-        }
-        .menu-cabecalho a:hover {
-            color: #ffd700;
-        }
-
-        body {
-            background: linear-gradient(135deg, #1a1a2e, #16213e);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            color: white;
-            text-align: center;
-            padding: 0 20px 20px;
-            position: relative;
-        }
-
-        /* Logo como Marca d'Água */
-        .marca-dagua {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 450px;
-            height: 450px;
-            opacity: 0.08;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        .conteudo-principal {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-start;
-            position: relative;
-            z-index: 1;
-            max-width: 700px;
-            padding-top: 30px;
-            width: 100%;
-        }
-
-        /* Botão Voltar */
-        .btn-voltar {
-            align-self: flex-start;
-            color: #ffd700;
-            text-decoration: none;
-            font-weight: bold;
-            margin-bottom: 30px;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            transition: opacity 0.3s;
-        }
-        .btn-voltar:hover {
-            opacity: 0.7;
-        }
-
-        h1 {
-            font-size: 2.2rem;
-            color: #ffd700;
-            margin-bottom: 15px;
-        }
-        .subtitulo {
-            font-size: 1.1rem;
-            margin-bottom: 40px;
-            opacity: 0.9;
-        }
-
-        /* Lista de Redes Sociais */
-        .lista-redes {
-            width: 100%;
-            max-width: 450px;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-        .item-rede {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            padding: 14px 20px;
-            border-radius: 10px;
-            background-color: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,215,0,0.2);
-            color: white;
-            text-decoration: none;
-            font-size: 1.1rem;
-            font-weight: 500;
-            transition: all 0.3s;
-        }
-        .item-rede:hover {
-            background-color: rgba(255,215,0,0.15);
-            border-color: #ffd700;
-            transform: translateY(-2px);
-        }
-        .icone-rede {
-            font-size: 1.4rem;
-        }
-
-        /* Rodapé - PADRONIZADO */
-        footer {
-            width: 100%;
-            padding: 20px;
-            background-color: rgba(0,0,0,0.2);
-            margin-top: 40px;
-            position: relative;
-            z-index: 1;
-        }
-        .menu-rodape {
-            list-style: none;
-            display: flex;
-            gap: 30px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        .menu-rodape a {
-            color: white;
-            text-decoration: none;
-            font-size: 0.95rem;
-            transition: color 0.3s;
-        }
-        .menu-rodape a:hover {
-            color: #ffd700;
-        }
-
-        @media (max-width: 500px) {
-            .marca-dagua { width: 300px; height: 300px; }
-            h1 { font-size: 1.7rem; }
-            .subtitulo { font-size: 1rem; }
-            .item-rede { font-size: 1rem; padding: 12px 15px; }
-            .icone-rede { font-size: 1.2rem; }
-            .menu-cabecalho, .menu-rodape { gap: 15px; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redes Sociais — QFG Curitiba</title>
+  <meta name="description" content="Redes sociais da Igreja Quadrangular Família Global Curitiba.">
+  <meta name="theme-color" content="#05070f">
+  <link rel="icon" href="imagens/logo-igreja.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
-    <!-- Logo como Marca d'Água -->
-    <img src="logo-igreja.png" alt="Marca d'água - Igreja Quadrangular Família Global" class="marca-dagua">
+  <header id="topo"></header>
 
-    <!-- Cabeçalho PADRONIZADO -->
-    <header>
-        <ul class="menu-cabecalho">
-            <li><a href="quem-somos.html">Quem somos</a></li>
-            <li><a href="ministerios.html">Ministérios</a></li>
-            <li><a href="agenda.html">Agenda</a></li>
-            <li><a href="https://www.youtube.com/@QFG_Curitiba" target="_blank">ASSISTA AO VIVO</a></li>
-            <li><a href="projetos.html">Projetos Sociais</a></li>
-        </ul>
-    </header>
+  <main>
+    <section class="pagina-topo">
+      <div class="raios" aria-hidden="true" style="position:absolute;left:50%;top:-40%;width:1200px;height:800px;transform:translateX(-50%);background:repeating-conic-gradient(from 180deg at 50% 0%,rgba(255,243,209,.06) 0deg 4deg,transparent 4deg 13deg);-webkit-mask-image:radial-gradient(ellipse 50% 60% at 50% 0%,#000,transparent 80%);mask-image:radial-gradient(ellipse 50% 60% at 50% 0%,#000,transparent 80%);pointer-events:none"></div>
+      <div class="conteudo" style="position:relative">
+        <span class="rotulo">Conecte-se</span>
+        <h1>Nossas <span class="dourado">redes</span></h1>
+        <p>Siga-nos, acompanhe as mensagens e fique por dentro de tudo o que acontece!</p>
+      </div>
+    </section>
 
-    <main class="conteudo-principal">
-        <a href="index.html" class="btn-voltar">← Voltar para página inicial</a>
-
-        <h1>📱 Nossas Redes</h1>
-        <p class="subtitulo">Siga-nos, acompanhe as mensagens e fique por dentro de tudo o que acontece! ❤️</p>
-
-        <div class="lista-redes">
-            <a href="https://www.facebook.com/qfgcuritibaavante" target="_blank" class="item-rede">
-                <span class="icone-rede">📘</span> Facebook
-            </a>
-            <a href="https://www.youtube.com/@QFG_Curitiba" target="_blank" class="item-rede">
-                <span class="icone-rede">▶️</span> YouTube
-            </a>
-            <a href="https://www.instagram.com/qfgcuritiba/" target="_blank" class="item-rede">
-                <span class="icone-rede">📷</span> Instagram
-            </a>
-            <a href="construcao.html" target="_blank" class="item-rede">
-                <span class="icone-rede">🖼️</span> Flickr "Em Construção"
-            </a>
-            <a href="https://www.tiktok.com/@qfg_curitiba" target="_blank" class="item-rede">
-                <span class="icone-rede">🎵</span> TikTok
-            </a>
-            <a href="construcao.html" target="_blank" class="item-rede">
-                <span class="icone-rede">📱</span> AppChurch "Em Construção"
-            </a>
-            <a href="https://wa.me/5541997721943" target="_blank" class="item-rede">
-                <span class="icone-rede">💬</span> WhatsApp
-            </a>
+    <section class="secao" style="padding-top:10px">
+      <div class="conteudo">
+        <div class="grade">
+          <a class="vidro rede revelar" style="--cor:#ff4d4d" href="https://www.youtube.com/@QFG_Curitiba" target="_blank" rel="noopener"><div class="ico" data-ico="play"></div><div><h3>YouTube</h3><p>Cultos ao vivo e mensagens</p></div></a>
+          <a class="vidro rede revelar" style="--cor:#e1306c" href="https://www.instagram.com/qfgcuritiba/" target="_blank" rel="noopener"><div class="ico" data-ico="insta"></div><div><h3>Instagram</h3><p>@qfgcuritiba</p></div></a>
+          <a class="vidro rede revelar" style="--cor:#3d82ff" href="https://www.facebook.com/qfgcuritibaavante" target="_blank" rel="noopener"><div class="ico" data-ico="face"></div><div><h3>Facebook</h3><p>qfgcuritibaavante</p></div></a>
+          <a class="vidro rede revelar" style="--cor:#25f4ee" href="https://www.tiktok.com/@qfg_curitiba" target="_blank" rel="noopener"><div class="ico" data-ico="tiktok"></div><div><h3>TikTok</h3><p>@qfg_curitiba</p></div></a>
+          <a class="vidro rede revelar" style="--cor:#25d366" href="https://wa.me/5541997721943" target="_blank" rel="noopener"><div class="ico" data-ico="zap"></div><div><h3>WhatsApp</h3><p>Fale conosco</p></div></a>
+          <a class="vidro rede revelar desativada" style="--cor:#9b6bff" href="construcao.html"><div class="ico" data-ico="insta"></div><div><h3>Flickr</h3><p>Em construção</p></div></a>
+          <a class="vidro rede revelar desativada" style="--cor:#f5c451" href="construcao.html"><div class="ico" data-ico="livro"></div><div><h3>AppChurch</h3><p>Em construção</p></div></a>
         </div>
-    </main>
+      </div>
+    </section>
+  </main>
 
-    <!-- Rodapé -->
-    <footer>
-        <ul class="menu-rodape">
-            <li><a href="redes.html">Redes Sociais</a></li>
-            <li><a href="dizimos.html">Dízimos e Ofertas</a></li>
-            <li><a href="escolas.html">Escolas</a></li>
-            <li><a href="https://wa.me/5541997721943" target="_blank">Fale Conosco</a></li>
-        </ul>
-    </footer>
+  <footer id="rodape"></footer>
+  <script src="js/site.js"></script>
 </body>
 </html>

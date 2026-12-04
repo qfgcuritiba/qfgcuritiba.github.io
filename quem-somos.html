@@ -1,257 +1,71 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quem Somos - Igreja Quadrangular Família Global</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
-        
-        /* Cabeçalho - PADRONIZADO COM O INDEX.HTML */
-        header {
-            width: 100%;
-            padding: 20px;
-            background-color: rgba(0,0,0,0.2);
-            margin-bottom: 0;
-        }
-        .menu-cabecalho {
-            list-style: none;
-            display: flex;
-            gap: 30px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        .menu-cabecalho a {
-            color: white;
-            text-decoration: none;
-            font-size: 0.95rem;
-            transition: color 0.3s;
-            font-weight: normal;
-        }
-        .menu-cabecalho a:hover {
-            color: #ffd700;
-        }
-
-        body {
-            background: linear-gradient(135deg, #1a1a2e, #16213e);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            color: white;
-            text-align: center;
-            padding: 0 20px 20px;
-            position: relative;
-        }
-
-        /* Logo como Marca d'Água */
-        .marca-dagua {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 450px;
-            height: 450px;
-            opacity: 0.08;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        .conteudo-principal {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-start;
-            position: relative;
-            z-index: 1;
-            max-width: 800px;
-            padding-top: 30px;
-        }
-
-        /* Botão Voltar */
-        .btn-voltar {
-            align-self: flex-start;
-            color: #ffd700;
-            text-decoration: none;
-            font-weight: bold;
-            margin-bottom: 30px;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            transition: opacity 0.3s;
-        }
-        .btn-voltar:hover {
-            opacity: 0.7;
-        }
-
-        h1 {
-            font-size: 2.2rem;
-            margin-bottom: 25px;
-            color: #ffd700;
-        }
-        h2 {
-            font-size: 1.6rem;
-            margin: 30px 0 15px;
-            color: #ffd700;
-            text-align: left;
-            width: 100%;
-        }
-        p {
-            font-size: 1.1rem;
-            line-height: 1.7;
-            margin-bottom: 12px;
-            text-align: justify;
-            opacity: 0.92;
-        }
-        .lista-principios {
-            margin: 15px 0 15px 25px;
-            text-align: left;
-            line-height: 1.8;
-            font-size: 1.1rem;
-            color: #ffd700;
-            font-weight: bold;
-        }
-        .versiculo {
-            font-style: italic;
-            margin-top: 10px;
-            opacity: 0.8;
-        }
-
-        /* Estilo das Imagens */
-        .imagem-simples {
-            width: 220px;
-            height: auto;
-            border-radius: 8px;
-            box-shadow: 0 0 12px rgba(255,215,0,0.2);
-            margin: 15px auto 25px;
-            display: block;
-        }
-        .grade-imagens {
-            width: 100%;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 15px;
-            margin: 20px 0 30px;
-        }
-        .imagem-grade {
-            width: 100%;
-            height: 160px;
-            object-fit: cover;
-            border-radius: 8px;
-            box-shadow: 0 0 12px rgba(255,215,0,0.2);
-            transition: transform 0.3s;
-        }
-        .imagem-grade:hover {
-            transform: scale(1.03);
-        }
-
-        /* Rodapé - PADRONIZADO */
-        footer {
-            width: 100%;
-            padding: 20px;
-            background-color: rgba(0,0,0,0.2);
-            margin-top: 40px;
-            position: relative;
-            z-index: 1;
-        }
-        .menu-rodape {
-            list-style: none;
-            display: flex;
-            gap: 30px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        .menu-rodape a {
-            color: white;
-            text-decoration: none;
-            font-size: 0.95rem;
-            transition: color 0.3s;
-        }
-        .menu-rodape a:hover {
-            color: #ffd700;
-        }
-
-        @media (max-width: 500px) {
-            .marca-dagua { width: 300px; height: 300px; }
-            h1 { font-size: 1.7rem; }
-            h2 { font-size: 1.3rem; }
-            p, .lista-principios { font-size: 1rem; }
-            .imagem-simples { width: 180px; }
-            .grade-imagens { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
-            .imagem-grade { height: 130px; }
-            .menu-cabecalho, .menu-rodape { gap: 15px; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quem somos — QFG Curitiba</title>
+  <meta name="description" content="Conheça a história e a visão da Igreja Quadrangular Família Global em Curitiba.">
+  <meta name="theme-color" content="#05070f">
+  <link rel="icon" href="imagens/logo-igreja.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
-    <!-- Logo como Marca d'Água -->
-    <img src="logo-igreja.png" alt="Marca d'água - Igreja Quadrangular Família Global" class="marca-dagua">
+  <header id="topo"></header>
 
-    <!-- Cabeçalho PADRONIZADO -->
-    <header>
-        <ul class="menu-cabecalho">
-            <li><a href="quem-somos.html">Quem somos</a></li>
-            <li><a href="ministerios.html">Ministérios</a></li>
-            <li><a href="agenda.html">Agenda</a></li>
-            <li><a href="https://www.youtube.com/@QFG_Curitiba" target="_blank">ASSISTA AO VIVO</a></li>
-            <li><a href="projetos.html">Projetos Sociais</a></li>
-        </ul>
-    </header>
+  <main>
+    <section class="pagina-topo">
+      <div class="raios" aria-hidden="true" style="position:absolute;left:50%;top:-40%;width:1200px;height:800px;transform:translateX(-50%);background:repeating-conic-gradient(from 180deg at 50% 0%,rgba(255,243,209,.06) 0deg 4deg,transparent 4deg 13deg);-webkit-mask-image:radial-gradient(ellipse 50% 60% at 50% 0%,#000,transparent 80%);mask-image:radial-gradient(ellipse 50% 60% at 50% 0%,#000,transparent 80%);pointer-events:none"></div>
+      <div class="conteudo" style="position:relative">
+        <span class="rotulo">Nossa igreja</span>
+        <h1>Uma igreja que nasceu no <span class="dourado">coração de Deus</span></h1>
+        <p>Somos a Igreja Quadrangular Família Global: pentecostal, 100% família.</p>
+      </div>
+    </section>
 
-    <main class="conteudo-principal">
-        <!-- Link Voltar -->
-        <a href="index.html" class="btn-voltar">← Voltar para página inicial</a>
-
-        <h1>Quem Somos</h1>
-
-        <h2>Quem somos nós???</h2>
-        <p>Somos a Igreja Quadrangular Família Global, uma igreja que nasceu no coração de Deus. Somos uma igreja pentecostal, 100% Família. Uma igreja que está resgatando as raízes da Cruzada Nacional de Evangelização...</p>
-        
-        <div class="lista-principios">
-            (1) Jesus Cristo Salva!<br>
-            (2) Jesus Cristo batiza com o Espírito Santo!<br>
-            (3) Jesus Cristo Cura!<br>
-            (4) Jesus Cristo em breve voltará.
+    <section class="secao" style="padding-top:10px">
+      <div class="conteudo texto">
+        <p>Somos a Igreja Quadrangular Família Global, uma igreja que nasceu no coração de Deus. Somos uma igreja pentecostal, 100% Família. Uma igreja que está resgatando as raízes da Cruzada Nacional de Evangelização:</p>
+        <div class="grade" style="margin:28px 0">
+          <div class="vidro pilar" style="--cor:var(--vermelho);padding:22px"><h3 style="font-size:18px">Jesus Cristo salva!</h3></div>
+          <div class="vidro pilar" style="--cor:var(--amarelo);padding:22px"><h3 style="font-size:18px">Jesus Cristo batiza com o Espírito Santo!</h3></div>
+          <div class="vidro pilar" style="--cor:var(--azul);padding:22px"><h3 style="font-size:18px">Jesus Cristo cura!</h3></div>
+          <div class="vidro pilar" style="--cor:var(--roxo);padding:22px"><h3 style="font-size:18px">Jesus Cristo em breve voltará.</h3></div>
         </div>
+        <p>De acordo com a visão dada por Deus a Aimee Semple McPherson — Ezequiel 1.</p>
 
-        <p>De acordo com a visão dada por Deus a Aimee Semple McPherson.<br>
-        <span class="versiculo">Ezequiel 1</span></p>
-
-        <!-- Imagem após "Quem somos nós" -->
-        <img src="imagens/im1.jpeg" alt="Imagem Quem Somos" class="imagem-simples">
-
-        <h2>Nossa História!</h2>
-        <p>Iniciou-se no monte de oração... Após 3 anos de busca e clamor por uma igreja que viesse amar com o amor de Cristo, recebemos a direção de Deus... Em que nós deveríamos iniciar esta obra.</p>
-        <p>Uma noite, na casa de uma amiga, intercessora e profeta do Deus Altíssimo, Deus nos deu a seguinte palavra: <em>— Tenho um povo para ser pastorado por vocês.</em></p>
-        <p>A partir deste momento foi dado o primeiro passo para essa obra. E no dia 19/05/2019 às 20:00 horas tivemos o primeiro culto da Igreja Quadrangular Família Global Curitiba/PR, no ministério do Bispo William Ortiz e Pastora Carla Ortiz.</p>
+        <h2 class="revelar">Nossa <span class="dourado">história</span></h2>
+        <p>Iniciou-se no monte de oração... Após 3 anos de busca e clamor por uma igreja que viesse amar com o amor de Cristo, recebemos a direção de Deus em que nós deveríamos iniciar esta obra.</p>
+        <div class="vidro destaque revelar">
+          <p>Uma noite, na casa de uma amiga, intercessora e profeta do Deus Altíssimo, Deus nos deu a seguinte palavra:</p>
+          <p style="font:600 22px/1.4 var(--fonte-titulo);color:var(--luz)">“Tenho um povo para ser pastoreado por vocês.”</p>
+        </div>
+        <p>A partir deste momento foi dado o primeiro passo para essa obra. E no dia <strong>19/05/2019, às 20:00</strong>, tivemos o primeiro culto da Igreja Quadrangular Família Global Curitiba/PR, no ministério do Bispo William Ortiz e Pastora Carla Ortiz.</p>
         <p>Culto que aconteceu na casa dos pastores, pois ainda não tínhamos um local para o templo. E assim, Deus enviou almas e provisão para esta obra continuar... Então, usamos uma frase do refrão do Hino Quadrangular como inspiração: <em>Avante pois, e sem parar...</em></p>
 
-        <!-- Imagens da Nossa História em grade responsiva -->
-        <div class="grade-imagens">
-            <img src="imagens/im2.jpeg" alt="História 2" class="imagem-grade">
-            <img src="imagens/im3.jpeg" alt="História 3" class="imagem-grade">
-            <img src="imagens/im4.jpeg" alt="História 4" class="imagem-grade">
-            <img src="imagens/im5.jpeg" alt="História 5" class="imagem-grade">
-            <img src="imagens/im6.jpeg" alt="História 6" class="imagem-grade">
-            <img src="imagens/im7.jpeg" alt="História 7" class="imagem-grade">
-            <img src="imagens/im8.jpeg" alt="História 8" class="imagem-grade">
-            <img src="imagens/im9.jpeg" alt="História 9" class="imagem-grade">
-        </div>
-
-        <h2>Nossa Visão!</h2>
+        <h2 class="revelar">Nossa <span class="dourado">visão</span></h2>
         <p>A fundadora da Igreja Quadrangular, Aimee Semple McPherson, trouxe para nós a visão de Ezequiel 1 — revelando a visão da igreja dada pelo próprio Deus a ela.</p>
-        <p>Jesus Cristo salva, batiza com o Espírito Santo, cura e em breve voltará. Temos a visão cristocêntrica, organizada e regida nos cinco ministérios (Efésios 4: 11 e 12), na visão de abençoar famílias, ganhar almas e cuidar bem delas.</p>
-    </main>
+        <p>Jesus Cristo salva, batiza com o Espírito Santo, cura e em breve voltará. Temos a visão cristocêntrica, organizada e regida nos cinco ministérios (Efésios 4:11-12), na visão de <strong>abençoar famílias, ganhar almas e cuidar bem delas</strong>.</p>
+      </div>
+      <div class="conteudo">
+        <div class="galeria revelar">
+          <img src="imagens/im1.jpeg" alt="Igreja Quadrangular Família Global" data-ampliar loading="lazy">
+          <img src="imagens/im2.jpeg" alt="Igreja Quadrangular Família Global" data-ampliar loading="lazy">
+          <img src="imagens/im3.jpeg" alt="Igreja Quadrangular Família Global" data-ampliar loading="lazy">
+          <img src="imagens/im4.jpeg" alt="Igreja Quadrangular Família Global" data-ampliar loading="lazy">
+          <img src="imagens/im5.jpeg" alt="Igreja Quadrangular Família Global" data-ampliar loading="lazy">
+          <img src="imagens/im6.jpeg" alt="Igreja Quadrangular Família Global" data-ampliar loading="lazy">
+          <img src="imagens/im7.jpeg" alt="Igreja Quadrangular Família Global" data-ampliar loading="lazy">
+          <img src="imagens/im8.jpeg" alt="Igreja Quadrangular Família Global" data-ampliar loading="lazy">
+          <img src="imagens/im9.jpeg" alt="Igreja Quadrangular Família Global" data-ampliar loading="lazy">
+        </div>
+      </div>
+    </section>
+  </main>
 
-    <!-- Rodapé -->
-    <footer>
-        <ul class="menu-rodape">
-            <li><a href="redes.html">Redes Sociais</a></li>
-            <li><a href="dizimos.html">Dízimos e Ofertas</a></li>
-            <li><a href="escolas.html">Escolas</a></li>
-            <li><a href="https://wa.me/5541997721943" target="_blank">Fale Conosco</a></li>
-        </ul>
-    </footer>
+  <footer id="rodape"></footer>
+  <script src="js/site.js"></script>
 </body>
 </html>

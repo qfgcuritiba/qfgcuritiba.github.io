@@ -1,269 +1,57 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Escolas - Igreja Quadrangular Família Global</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
-        
-        /* Cabeçalho - PADRONIZADO COM O INDEX.HTML */
-        header {
-            width: 100%;
-            padding: 20px;
-            background-color: rgba(0,0,0,0.2);
-            margin-bottom: 0;
-        }
-        .menu-cabecalho {
-            list-style: none;
-            display: flex;
-            gap: 30px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        .menu-cabecalho a {
-            color: white;
-            text-decoration: none;
-            font-size: 0.95rem;
-            transition: color 0.3s;
-            font-weight: normal;
-        }
-        .menu-cabecalho a:hover {
-            color: #ffd700;
-        }
-
-        body {
-            background: linear-gradient(135deg, #1a1a2e, #16213e);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            color: white;
-            text-align: center;
-            padding: 0 20px 20px;
-            position: relative;
-        }
-
-        /* Logo como Marca d'Água */
-        .marca-dagua {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 450px;
-            height: 450px;
-            opacity: 0.08;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        .conteudo-principal {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-start;
-            position: relative;
-            z-index: 1;
-            max-width: 850px;
-            padding-top: 30px;
-            width: 100%;
-        }
-
-        /* Botão Voltar */
-        .btn-voltar {
-            align-self: flex-start;
-            color: #ffd700;
-            text-decoration: none;
-            font-weight: bold;
-            margin-bottom: 30px;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            transition: opacity 0.3s;
-        }
-        .btn-voltar:hover {
-            opacity: 0.7;
-        }
-
-        /* Aviso Importante */
-        .aviso-escolas {
-            background-color: rgba(255,215,0,0.08);
-            border: 1px solid rgba(255,215,0,0.3);
-            border-radius: 10px;
-            padding: 20px;
-            margin-bottom: 35px;
-            text-align: center;
-        }
-        .aviso-escolas h4 {
-            color: #ffd700;
-            font-size: 1.15rem;
-            margin-bottom: 12px;
-        }
-        .aviso-escolas p {
-            font-size: 0.98rem;
-            line-height: 1.7;
-            opacity: 0.92;
-            text-align: justify;
-            margin-bottom: 10px;
-        }
-        .aviso-destaque {
-            font-size: 1rem;
-            font-weight: bold;
-            color: #ffd700;
-            margin-top: 5px;
-        }
-
-        /* Estilo de Cada Escola */
-        .escola {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            gap: 25px;
-            padding: 25px 20px;
-            margin-bottom: 30px;
-            border-bottom: 1px solid rgba(255,215,0,0.25);
-            text-align: left;
-        }
-        .escola:nth-child(even) {
-            flex-direction: row-reverse;
-        }
-        .imagem-escola {
-            width: 100%;
-            max-width: 280px;
-            height: auto;
-            border-radius: 8px;
-            box-shadow: 0 0 15px rgba(255,215,0,0.2);
-            flex-shrink: 0;
-        }
-        .conteudo-escola {
-            flex: 1;
-        }
-        .titulo-escola {
-            font-size: 1.5rem;
-            color: #ffd700;
-            margin-bottom: 12px;
-        }
-        .texto-escola {
-            font-size: 1rem;
-            line-height: 1.7;
-            opacity: 0.9;
-            text-align: justify;
-        }
-
-        /* Rodapé - PADRONIZADO */
-        footer {
-            width: 100%;
-            padding: 20px;
-            background-color: rgba(0,0,0,0.2);
-            margin-top: 20px;
-            position: relative;
-            z-index: 1;
-        }
-        .menu-rodape {
-            list-style: none;
-            display: flex;
-            gap: 30px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        .menu-rodape a {
-            color: white;
-            text-decoration: none;
-            font-size: 0.95rem;
-            transition: color 0.3s;
-        }
-        .menu-rodape a:hover {
-            color: #ffd700;
-        }
-
-        @media (max-width: 700px) {
-            .escola, .escola:nth-child(even) {
-                flex-direction: column;
-                text-align: center;
-                padding: 20px 15px;
-            }
-            .imagem-escola { max-width: 85%; }
-            .texto-escola { text-align: center; }
-            .aviso-escolas p { text-align: center; }
-        }
-
-        @media (max-width: 500px) {
-            .marca-dagua { width: 300px; height: 300px; }
-            .titulo-escola { font-size: 1.3rem; }
-            .texto-escola { font-size: 0.95rem; }
-            .menu-cabecalho, .menu-rodape { gap: 15px; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escolas — QFG Curitiba</title>
+  <meta name="description" content="Escola Sacerdócio Real, Escola de Ester e Escola Bíblica na QFG Curitiba.">
+  <meta name="theme-color" content="#05070f">
+  <link rel="icon" href="imagens/logo-igreja.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
-    <!-- Logo como Marca d'Água -->
-    <img src="logo-igreja.png" alt="Marca d'água - Igreja Quadrangular Família Global" class="marca-dagua">
+  <header id="topo"></header>
 
-    <!-- Cabeçalho PADRONIZADO -->
-    <header>
-        <ul class="menu-cabecalho">
-            <li><a href="quem-somos.html">Quem somos</a></li>
-            <li><a href="ministerios.html">Ministérios</a></li>
-            <li><a href="agenda.html">Agenda</a></li>
-            <li><a href="https://www.youtube.com/@QFG_Curitiba" target="_blank">ASSISTA AO VIVO</a></li>
-            <li><a href="projetos.html">Projetos Sociais</a></li>
-        </ul>
-    </header>
+  <main>
+    <section class="pagina-topo">
+      <div class="raios" aria-hidden="true" style="position:absolute;left:50%;top:-40%;width:1200px;height:800px;transform:translateX(-50%);background:repeating-conic-gradient(from 180deg at 50% 0%,rgba(255,243,209,.06) 0deg 4deg,transparent 4deg 13deg);-webkit-mask-image:radial-gradient(ellipse 50% 60% at 50% 0%,#000,transparent 80%);mask-image:radial-gradient(ellipse 50% 60% at 50% 0%,#000,transparent 80%);pointer-events:none"></div>
+      <div class="conteudo" style="position:relative">
+        <span class="rotulo">Ensino da Palavra</span>
+        <h1>Nossas <span class="dourado">escolas</span></h1>
+        <p>Formação de vidas firmes e alicerçadas em Jesus Cristo.</p>
+      </div>
+    </section>
 
-    <main class="conteudo-principal">
-        <a href="index.html" class="btn-voltar">← Voltar para página inicial</a>
-
-        <!-- AVISO IMPORTANTE MANTIDO -->
-        <div class="aviso-escolas">
-            <h4>📌 Uma importante informação</h4>
-            <p>A <strong>Escola de Ester</strong> e a <strong>Escola Sacerdócio Real</strong> não são ministérios exclusivos da Igreja Quadrangular Família Global. Trata-se de um movimento <strong>interdenominacional</strong>, cuja visão nasceu em Joinville/SC e hoje está presente em mais de <strong>200 escolas espalhadas por todo o Brasil</strong>.</p>
-            <p>Aqui em Curitiba, a <strong>QFG</strong> sente-se honrada e abençoada em ceder espaço e servir ao Reino do Senhor, acolhendo e participando ativamente desse grande trabalho que une irmãos de diferentes igrejas na edificação da Palavra e na formação de vidas.</p>
-            <p class="aviso-destaque">Somos apenas parte de algo muito maior: a obra de Deus que atravessa fronteiras e une corações em um só propósito! ❤️</p>
+    <section class="secao" style="padding-top:10px">
+      <div class="conteudo">
+        <div class="vidro destaque texto revelar" style="max-width:none">
+          <p><strong style="color:var(--ouro)">Uma importante informação</strong></p>
+          <p>A Escola de Ester e a Escola Sacerdócio Real não são ministérios exclusivos da Igreja Quadrangular Família Global. Trata-se de um movimento interdenominacional, cuja visão nasceu em Joinville/SC e hoje está presente em mais de 200 escolas espalhadas por todo o Brasil.</p>
+          <p>Aqui em Curitiba, a QFG sente-se honrada e abençoada em ceder espaço e servir ao Reino do Senhor, acolhendo e participando ativamente desse grande trabalho que une irmãos de diferentes igrejas na edificação da Palavra e na formação de vidas.</p>
+          <p>Somos apenas parte de algo muito maior: a obra de Deus que atravessa fronteiras e une corações em um só propósito!</p>
         </div>
-
-        <!-- Escola Sacerdócio Real -->
-        <div class="escola">
-            <img src="imagens/im13.jpeg" alt="Escola Sacerdócio Real" class="imagem-escola">
-            <div class="conteudo-escola">
-                <h2 class="titulo-escola">Escola Sacerdócio Real</h2>
-                <p class="texto-escola">
-                    Voltada para o ensino da Palavra e o aperfeiçoamento da vida espiritual, capacitando cada filho de Deus a exercer com excelência o seu sacerdócio, conforme a Palavra que diz: "Mas vós sois a geração eleita, o sacerdócio real, a nação santa, o povo adquirido, para que anuncieis as virtudes daquele que vos chamou das trevas para a sua maravilhosa luz".
-                </p>
-            </div>
+        <div class="grade" style="margin-top:30px">
+          <article class="vidro dia revelar">
+            <div class="dia-fotos"><img src="imagens/im13.jpeg" alt="Escola Sacerdócio Real" data-ampliar loading="lazy"></div>
+            <div class="dia-info"><h3>Escola Sacerdócio Real</h3><p style="margin-bottom:8px"><b style="color:var(--ouro)">Quintas, 20h</b></p><p>Voltada para o ensino da Palavra e o aperfeiçoamento da vida espiritual, capacitando cada filho de Deus a exercer com excelência o seu sacerdócio: “Mas vós sois a geração eleita, o sacerdócio real, a nação santa, o povo adquirido, para que anuncieis as virtudes daquele que vos chamou das trevas para a sua maravilhosa luz.”</p></div>
+          </article>
+          <article class="vidro dia revelar">
+            <div class="dia-fotos"><img src="imagens/im11.jpeg" alt="Escola de Ester" data-ampliar loading="lazy"></div>
+            <div class="dia-info"><h3>Escola de Ester</h3><p style="margin-bottom:8px"><b style="color:var(--ouro)">Terças, 20h</b></p><p>Ministério voltado para as mulheres, com o propósito de fortalecer a identidade feminina em Cristo, preparando e capacitando para viverem com propósito, dignidade e fé, assim como Ester, que foi levantada para um tempo e para um propósito específico nas mãos de Deus.</p></div>
+          </article>
+          <article class="vidro dia revelar">
+            <div class="dia-fotos"><img src="imagens/im12.jpeg" alt="Escola Bíblica" data-ampliar loading="lazy"></div>
+            <div class="dia-info"><h3>Escola Bíblica</h3><p style="margin-bottom:8px"><b style="color:var(--ouro)">Sábados, 18h</b></p><p>Oportunidade para todos conhecerem profundamente a Palavra de Deus, crescerem na fé e serem edificados através do estudo sistemático das Escrituras, formando uma base sólida para uma caminhada firme e alicerçada em Jesus Cristo.</p></div>
+          </article>
         </div>
+      </div>
+    </section>
+  </main>
 
-        <!-- Escola Ester -->
-        <div class="escola">
-            <img src="imagens/im11.jpeg" alt="Escola Ester" class="imagem-escola">
-            <div class="conteudo-escola">
-                <h2 class="titulo-escola">Escola Ester</h2>
-                <p class="texto-escola">
-                    Ministério voltado para as mulheres, com o propósito de fortalecer a identidade feminina em Cristo, preparando e capacitando para viverem com propósito, dignidade e fé, assim como Ester, que foi levantada para um tempo e para um propósito específico nas mãos de Deus.
-                </p>
-            </div>
-        </div>
-
-        <!-- Escola Bíblica -->
-        <div class="escola">
-            <img src="imagens/im12.jpeg" alt="Escola Bíblica" class="imagem-escola">
-            <div class="conteudo-escola">
-                <h2 class="titulo-escola">Escola Bíblica</h2>
-                <p class="texto-escola">
-                    Oportunidade para todos conhecerem profundamente a Palavra de Deus, crescerem na fé e serem edificados através do estudo sistemático das Escrituras, formando uma base sólida para uma caminhada firme e alicerçada em Jesus Cristo.
-                </p>
-            </div>
-        </div>
-    </main>
-
-    <!-- Rodapé -->
-    <footer>
-        <ul class="menu-rodape">
-            <li><a href="redes.html">Redes Sociais</a></li>
-            <li><a href="dizimos.html">Dízimos e Ofertas</a></li>
-            <li><a href="escolas.html">Escolas</a></li>
-            <li><a href="https://wa.me/5541997721943" target="_blank">Fale Conosco</a></li>
-        </ul>
-    </footer>
+  <footer id="rodape"></footer>
+  <script src="js/site.js"></script>
 </body>
 </html>

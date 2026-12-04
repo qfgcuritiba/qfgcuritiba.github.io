@@ -1,0 +1,22 @@
+SITE NOVO — QFG CURITIBA
+========================
+
+COMO PUBLICAR NO GITHUB
+1. Abra o repositório do site no GitHub.
+2. Clique em "Add file" > "Upload files".
+3. Arraste TODO o conteúdo desta pasta (os arquivos .html e as pastas "css" e "js").
+   - Os arquivos .html com o mesmo nome dos antigos serão substituídos.
+4. Clique em "Commit changes". Em 1 ou 2 minutos o site novo aparece.
+
+IMPORTANTE
+- NÃO apague a pasta "imagens" do repositório: o site novo usa as mesmas fotos.
+- NÃO apague o arquivo "CNAME" (é ele que liga o domínio qfgcuritiba.com.br).
+
+ONDE MUDAR AS COISAS
+- Agenda, horários do "Próximo culto", eventos especiais, versículos,
+  links de WhatsApp/YouTube/Instagram: arquivo js/site.js (logo no começo,
+  na parte "CONFIGURAÇÕES FÁCEIS DE EDITAR").
+  Para um evento especial, copie uma linha de EVENTOS_ESPECIAIS e mude a data.
+- Menu e rodapé: também no js/site.js (valem para todas as páginas).
+- Cores: no começo do css/estilo.css.
+- Fotos da semana: troque o arquivo na pasta imagens mantendo o mesmo nome.

@@ -1,545 +1,163 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Igreja Quadrangular Família Global</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
-        
-        /* Cabeçalho - COR E FONTE IGUAIS AO RODAPÉ */
-        header {
-            width: 100%;
-            padding: 20px;
-            background-color: rgba(0,0,0,0.2);
-            margin-bottom: 0;
-        }
-        .menu-cabecalho {
-            list-style: none;
-            display: flex;
-            gap: 30px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        .menu-cabecalho a {
-            color: white;
-            text-decoration: none;
-            font-size: 0.95rem;
-            transition: color 0.3s;
-            font-weight: normal;
-        }
-        .menu-cabecalho a:hover {
-            color: #ffd700;
-        }
-
-        body {
-            background: linear-gradient(135deg, #1a1a2e, #16213e);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            color: white;
-            text-align: center;
-            padding: 0 20px 20px;
-        }
-
-        /* === SEÇÃO: NOSSA SEMANA NA QFG === */
-        .secao-semana {
-            width: 100%;
-            max-width: 600px;
-            margin: 0 0 30px;
-        }
-        .titulo-semana {
-            font-size: 1.8rem;
-            color: #ffd700;
-            margin-bottom: 20px;
-            font-weight: bold;
-        }
-        .grade-dias {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-            gap: 15px;
-        }
-        .cartao-dia {
-            background-color: rgba(255,255,255,0.04);
-            border-radius: 10px;
-            padding: 12px;
-            box-shadow: 0 0 12px rgba(255,215,0,0.12);
-            transition: transform 0.3s ease;
-        }
-        .cartao-dia:hover {
-            transform: translateY(-4px);
-        }
-        .cartao-dia h3 {
-            color: #ffd700;
-            font-size: 1.05rem;
-            margin-bottom: 10px;
-        }
-        .imagem-dia {
-            width: 100%;
-            height: 120px;
-            object-fit: cover;
-            border-radius: 6px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-            cursor: pointer;
-            transition: transform 0.2s ease;
-        }
-        .imagem-dia:hover {
-            transform: scale(1.03);
-        }
-        .duas-imagens {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6px;
-        }
-        .imagem-meia {
-            width: 100%;
-            height: 120px;
-            object-fit: cover;
-            border-radius: 6px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-            cursor: pointer;
-            transition: transform 0.2s ease;
-        }
-        .imagem-meia:hover {
-            transform: scale(1.03);
-        }
-
-        /* === JANELA POPUP DE IMAGEM === */
-        .popup-imagem-fundo {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0,0,0,0.9);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 9999;
-            padding: 20px;
-        }
-        .popup-imagem-conteudo {
-            position: relative;
-            max-width: 90%;
-            max-height: 90%;
-        }
-        .popup-imagem {
-            width: 100%;
-            height: auto;
-            border-radius: 8px;
-            box-shadow: 0 0 30px rgba(255,215,0,0.3);
-        }
-        .popup-fechar {
-            position: absolute;
-            top: -15px;
-            right: -15px;
-            background-color: #ffd700;
-            color: #1a1a2e;
-            border: none;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            font-size: 20px;
-            font-weight: bold;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.4);
-            z-index: 10000;
-        }
-        .popup-fechar:hover {
-            background-color: #fff;
-        }
-
-        .conteudo-principal {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-        .logo {
-            width: 280px;
-            height: 280px;
-            margin-bottom: 15px;
-            border-radius: 50%;
-            box-shadow: 0 0 25px rgba(255,255,255,0.2);
-            object-fit: cover;
-            cursor: pointer;
-        }
-        h1 {
-            font-size: 2.2rem;
-            margin-bottom: 5px;
-            color: #ffd700;
-        }
-        .subtitulo {
-            font-size: 1.3rem;
-            color: #fff;
-            margin-bottom: 20px;
-            opacity: 0.85;
-        }
-        .aviso {
-            font-size: 1.3rem;
-            margin-bottom: 10px;
-            opacity: 0.9;
-        }
-        .contato {
-            margin-top: 30px;
-            font-size: 1rem;
-            opacity: 0.75;
-        }
-
-        /* Título da Tabela */
-        .titulo-horarios {
-            font-size: 1.8rem;
-            color: #ffd700;
-            margin: 15px 0 10px;
-            font-weight: bold;
-        }
-
-        /* Estilo da Tabela de Horários */
-        .tabela-horarios {
-            margin: 0 0 25px;
-            border-collapse: collapse;
-            width: 100%;
-            max-width: 500px;
-        }
-        .tabela-horarios th, .tabela-horarios td {
-            border: 1px solid rgba(255,215,0,0.3);
-            padding: 12px;
-            text-align: center;
-        }
-        .tabela-horarios th {
-            background-color: rgba(255,215,0,0.15);
-            color: #ffd700;
-            font-weight: bold;
-        }
-        .tabela-horarios tr:hover {
-            background-color: rgba(255,255,255,0.05);
-        }
-
-        /* --- ASSISTENTE VIRTUAL - BOTÃO AJUSTADO --- */
-        .botao-assistente {
-            position: fixed;
-            bottom: 25px;
-            right: 25px;
-            background-color: #ffd700;
-            color: #1a1a2e;
-            border: none;
-            border-radius: 25px;
-            padding: 12px 20px;
-            font-size: 0.95rem;
-            font-weight: bold;
-            cursor: pointer;
-            box-shadow: 0 0 15px rgba(255,215,0,0.4);
-            transition: transform 0.3s;
-            z-index: 1000;
-            white-space: nowrap;
-        }
-        .botao-assistente:hover {
-            transform: scale(1.05);
-        }
-
-        .caixa-chat {
-            position: fixed;
-            bottom: 100px;
-            right: 25px;
-            width: 320px;
-            background-color: rgba(22, 33, 62, 0.98);
-            border: 1px solid #ffd700;
-            border-radius: 12px;
-            box-shadow: 0 0 20px rgba(255,215,0,0.2);
-            display: none;
-            flex-direction: column;
-            z-index: 1000;
-        }
-        .cabecalho-chat {
-            background-color: rgba(255,215,0,0.15);
-            padding: 12px;
-            border-radius: 10px 10px 0 0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid rgba(255,215,0,0.3);
-        }
-        .cabecalho-chat h4 {
-            color: #ffd700;
-            font-size: 1rem;
-        }
-        .btn-fechar {
-            background: none;
-            border: none;
-            color: white;
-            font-size: 18px;
-            cursor: pointer;
-            opacity: 0.7;
-        }
-        .btn-fechar:hover { opacity: 1; }
-
-        .corpo-chat {
-            padding: 15px;
-            text-align: left;
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-        .mensagem {
-            margin-bottom: 12px;
-            padding: 8px 12px;
-            background-color: rgba(255,255,255,0.05);
-            border-radius: 8px;
-        }
-        .btn-opcao {
-            display: block;
-            width: 100%;
-            padding: 10px;
-            margin: 8px 0;
-            background-color: rgba(255,215,0,0.1);
-            border: 1px solid #ffd700;
-            border-radius: 8px;
-            color: #ffd700;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.2s;
-            text-align: center;
-            text-decoration: none;
-        }
-        .btn-opcao:hover {
-            background-color: #ffd700;
-            color: #1a1a2e;
-        }
-
-        /* Rodapé - mantido original */
-        footer {
-            width: 100%;
-            padding: 20px;
-            background-color: rgba(0,0,0,0.2);
-            margin-top: 40px;
-        }
-        .menu-rodape {
-            list-style: none;
-            display: flex;
-            gap: 30px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        .menu-rodape a {
-            color: white;
-            text-decoration: none;
-            font-size: 0.95rem;
-            transition: color 0.3s;
-        }
-        .menu-rodape a:hover {
-            color: #ffd700;
-        }
-
-        @media (max-width: 500px) {
-            .logo { width: 200px; height: 200px; }
-            h1 { font-size: 1.6rem; }
-            .subtitulo { font-size: 1.1rem; }
-            .titulo-semana { font-size: 1.4rem; }
-            .titulo-horarios { font-size: 1.4rem; }
-            .aviso { font-size: 1.1rem; }
-            .menu-cabecalho, .menu-rodape { gap: 15px; }
-            .imagem-dia, .imagem-meia { height: 100px; }
-            .tabela-horarios th, .tabela-horarios td { padding: 8px; font-size: 0.9rem; }
-            .caixa-chat { width: 90%; right: 5%; bottom: 90px; }
-            .botao-assistente { right: 15px; bottom: 15px; font-size: 0.85rem; padding: 10px 16px; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Igreja Quadrangular Família Global — QFG Curitiba</title>
+  <meta name="description" content="Igreja Quadrangular Família Global — Templo Arca, Curitiba/PR. Uma igreja pentecostal, 100% família. Cultos aos domingos 19h, quartas 20h e sábados 20h.">
+  <meta name="theme-color" content="#05070f">
+  <meta property="og:title" content="Igreja Quadrangular Família Global — QFG Curitiba">
+  <meta property="og:description" content="Uma igreja pentecostal, 100% família. Venha nos visitar!">
+  <meta property="og:image" content="imagens/logo-igreja.png">
+  <link rel="icon" href="imagens/logo-igreja.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
-    <!-- Cabeçalho - CONTEÚDO ORIGINAL -->
-    <header>
-        <ul class="menu-cabecalho">
-            <li><a href="quem-somos.html">Quem somos</a></li>
-            <li><a href="ministerios.html">Ministérios</a></li>
-            <li><a href="agenda.html">Agenda</a></li>
-            <li><a href="https://www.youtube.com/@QFG_Curitiba" target="_blank">ASSISTA AO VIVO</a></li>
-            <li><a href="projetos.html">Projetos Sociais</a></li>
-        </ul>
-    </header>
+  <header id="topo"></header>
 
-    <!-- === JANELA POPUP DE IMAGEM === -->
-    <div class="popup-imagem-fundo" id="popupImagem" onclick="fecharPopupImagem()">
-        <div class="popup-imagem-conteudo" onclick="event.stopPropagation()">
-            <button class="popup-fechar" onclick="fecharPopupImagem()">×</button>
-            <img src="" alt="Imagem ampliada" class="popup-imagem" id="imagemAmpliada">
+  <main>
+    <!-- ===== HERÓI ===== -->
+    <section class="heroi">
+      <div class="raios" aria-hidden="true"></div>
+      <div class="conteudo">
+        <div class="halo" data-ampliar>
+          <img src="imagens/logo-igreja.png" alt="Logo da Igreja Quadrangular Família Global">
         </div>
-    </div>
+        <h1>Igreja Quadrangular <span class="dourado">Família Global</span></h1>
+        <p class="local">Templo Arca · Curitiba/PR</p>
+        <p class="versiculo-heroi">“Jesus Cristo é o mesmo, ontem, e hoje, e eternamente.”<cite>Hebreus 13:8</cite></p>
+        <div class="botoes" style="justify-content:center">
+          <a class="btn btn-ouro" href="https://www.youtube.com/@QFG_Curitiba" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Assista ao vivo
+          </a>
+          <a class="btn btn-vidro" href="#horarios">Horários dos cultos</a>
+        </div>
+        <div class="proximo" id="proximo">
+          <div><small>Próximo culto</small><strong>—</strong></div>
+          <div class="contagem"></div>
+        </div>
+      </div>
+    </section>
 
-    <main class="conteudo-principal">
-        <!-- Logo → Título → Templo Arca → Semana QFG -->
-        <img src="imagens/logo-igreja.png" alt="Logo Igreja Quadrangular Família Global" class="logo" onclick="abrirImagem(this.src)">
-        <h1>Igreja Quadrangular Família Global</h1>
-        <p class="subtitulo">Templo Arca</p>
+    <!-- ===== QUATRO PILARES ===== -->
+    <section class="secao" style="padding-top:20px">
+      <div class="conteudo">
+        <div class="centro revelar">
+          <span class="rotulo">O Evangelho Quadrangular</span>
+          <h2 class="secao-titulo">Uma igreja pentecostal, <span class="dourado">100% família</span></h2>
+          <p class="secao-sub">Resgatando as raízes da Cruzada Nacional de Evangelização, conforme a visão de Ezequiel 1 dada por Deus a Aimee Semple McPherson.</p>
+        </div>
+        <div class="grade grade-4">
+          <article class="vidro pilar revelar" style="--cor: var(--vermelho)">
+            <div class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M5 8h14"/></svg></div>
+            <h3>Jesus Cristo salva</h3>
+            <p>Pela graça, mediante a fé, toda vida pode ser transformada na cruz do Calvário.</p>
+          </article>
+          <article class="vidro pilar revelar" style="--cor: var(--amarelo)">
+            <div class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4.5 2-7 1.5 1 2.5 2.5 3 4 .8-2.5 1-5 1-8z"/></svg></div>
+            <h3>Jesus Cristo batiza com o Espírito Santo</h3>
+            <p>O poder do alto para viver e anunciar o Evangelho com ousadia.</p>
+          </article>
+          <article class="vidro pilar revelar" style="--cor: var(--azul)">
+            <div class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/><path d="M12 9v6M9 12h6" stroke-linecap="round"/></svg></div>
+            <h3>Jesus Cristo cura</h3>
+            <p>Cremos no Deus que cura o corpo, a alma e restaura famílias inteiras.</p>
+          </article>
+          <article class="vidro pilar revelar" style="--cor: var(--roxo)">
+            <div class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 18h18M4 18 3 8l5 4 4-7 4 7 5-4-1 10"/></svg></div>
+            <h3>Jesus Cristo em breve voltará</h3>
+            <p>Vivemos com esperança, preparados para o encontro com o Rei.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-        <!-- === NOVA SEÇÃO: NOSSA SEMANA NA QFG === -->
-        <section class="secao-semana">
-            <h2 class="titulo-semana">Nossa semana na QFG Curitiba</h2>
-            <div class="grade-dias">
-                <!-- Segunda-Feira -->
-                <div class="cartao-dia">
-                    <h3>Segunda-Feira</h3>
-                    <img src="imagens/LGND.JPEG" alt="Segunda-Feira" class="imagem-dia" onclick="abrirImagem(this.src)">
-                </div>
-
-                <!-- Quarta-Feira → DUAS IMAGENS -->
-                <div class="cartao-dia">
-                    <h3>Quarta-Feira</h3>
-                    <div class="duas-imagens">
-                        <img src="imagens/jejum.JPEG" alt="Jejum" class="imagem-meia" onclick="abrirImagem(this.src)">
-                        <img src="imagens/quarta.jpeg" alt="Quarta" class="imagem-meia" onclick="abrirImagem(this.src)">
-                    </div>
-                </div>
-
-                <!-- Quinta-Feira -->
-                <div class="cartao-dia">
-                    <h3>Quinta-Feira</h3>
-                    <img src="imagens/mulher.jpeg" alt="Quinta-Feira" class="imagem-dia" onclick="abrirImagem(this.src)">
-                </div>
-
-                <!-- Sábado -->
-                <div class="cartao-dia">
-                    <h3>Sábado</h3>
-                    <img src="imagens/inconformados.jpeg" alt="Inconformados" class="imagem-dia" onclick="abrirImagem(this.src)">
-                </div>
-
-                <!-- Domingo -->
-                <div class="cartao-dia">
-                    <h3>Domingo</h3>
-                    <img src="imagens/primicias.jpeg" alt="Primícias" class="imagem-dia" onclick="abrirImagem(this.src)">
-                </div>
+    <!-- ===== SEMANA ===== -->
+    <section class="secao" id="semana">
+      <div class="conteudo">
+        <div class="revelar">
+          <span class="rotulo">Programação</span>
+          <h2 class="secao-titulo">Nossa semana na QFG Curitiba</h2>
+          <p class="secao-sub">Todos os dias há uma oportunidade de estar na presença do Senhor. Toque nas imagens para ampliar.</p>
+        </div>
+        <div class="grade grade-semana">
+          <article class="vidro dia revelar">
+            <div class="dia-fotos"><img src="imagens/LGND.JPEG" alt="Segunda-feira — Legendários" data-ampliar loading="lazy"></div>
+            <div class="dia-info"><h3>Segunda-feira</h3><p>Projeto Jonas 18h · 1ª do mês: Oração Legendários 05h</p></div>
+          </article>
+          <article class="vidro dia revelar">
+            <div class="dia-fotos">
+              <img src="imagens/jejum.JPEG" alt="Quarta-feira — Jejum" data-ampliar loading="lazy">
+              <img src="imagens/quarta.jpeg" alt="Quarta de Milagres" data-ampliar loading="lazy">
             </div>
-        </section>
-
-        <!-- Título e Tabela de Horários dos Cultos -->
-        <h2 class="titulo-horarios">Nossos Horários</h2>
-        <table class="tabela-horarios">
-            <tr>
-                <th>Dia</th>
-                <th>Horário</th>
-                <th>Atividade</th>
-            </tr>
-            <tr>
-                <td>Domingo</td>
-                <td>19:00</td>
-                <td>Culto da Família</td>
-            </tr>
-            <tr>
-                <td>Quarta-feira</td>
-                <td>20:00</td>
-                <td>Quarta de Milagres</td>
-            </tr>
-            <tr>
-                <td rowspan="2">Sábado</td>
-                <td>18:00</td>
-                <td>Escola Bíblica</td>
-            </tr>
-            <tr>
-                <td>20:00</td>
-                <td>Inconformados</td>
-            </tr>
-        </table>
-
-        <div class="contato">
-            <p>Ministério: Bp. William Ortiz</p>
+            <div class="dia-info"><h3>Quarta-feira</h3><p>Jejum 09h · Quarta de Milagres 20h</p></div>
+          </article>
+          <article class="vidro dia revelar">
+            <div class="dia-fotos"><img src="imagens/mulher.jpeg" alt="Quinta-feira — Elas com Deus" data-ampliar loading="lazy"></div>
+            <div class="dia-info"><h3>Quinta-feira</h3><p>Escola Sacerdócio Real 20h · Elas com DEUS</p></div>
+          </article>
+          <article class="vidro dia revelar">
+            <div class="dia-fotos"><img src="imagens/inconformados.jpeg" alt="Sábado — Inconformados" data-ampliar loading="lazy"></div>
+            <div class="dia-info"><h3>Sábado</h3><p>Escola Bíblica 18h · Inconformados 20h</p></div>
+          </article>
+          <article class="vidro dia revelar">
+            <div class="dia-fotos"><img src="imagens/primicias.jpeg" alt="Domingo — Primícias" data-ampliar loading="lazy"></div>
+            <div class="dia-info"><h3>Domingo</h3><p>Culto da Família 19h · 1º: Santa Ceia · 2º: Primícias</p></div>
+          </article>
         </div>
-    </main>
+      </div>
+    </section>
 
-    <!-- Rodapé - ORIGINAL -->
-    <footer>
-        <ul class="menu-rodape">
-            <li><a href="redes.html">Redes Sociais</a></li>
-            <li><a href="dizimos.html">Dízimos e Ofertas</a></li>
-            <li><a href="escolas.html">Escolas</a></li>
-            <li><a href="https://wa.me/5541997721943" target="_blank">Fale Conosco</a></li>
-        </ul>
-    </footer>
-
-    <!-- --- ASSISTENTE COM API GRATUITA + RESERVA --- -->
-    <button class="botao-assistente" onclick="abrirChat()">Devocional QFG</button>
-
-    <div class="caixa-chat" id="caixaChat">
-        <div class="cabecalho-chat">
-            <h4>🤝 Assistente QFG Curitiba</h4>
-            <button class="btn-fechar" onclick="fecharChat()">×</button>
+    <!-- ===== HORÁRIOS ===== -->
+    <section class="secao" id="horarios">
+      <div class="conteudo">
+        <div class="centro revelar">
+          <span class="rotulo">Venha nos visitar</span>
+          <h2 class="secao-titulo">Nossos horários</h2>
+          <p class="secao-sub">Há um lugar reservado para você e sua família.</p>
         </div>
-        <div class="corpo-chat">
-            <div class="mensagem">
-                Olá! Tudo bem? 😊<br>
-                Que bom que você está aqui!<br>
-                Gostaria de receber a Palavra de Deus para hoje?
-            </div>
-            <a href="#" class="btn-opcao" onclick="mostrarDevocional(event)">📖 Sim, quero a Palavra!</a>
-            <a href="#" class="btn-opcao" onclick="fecharChat()">🙌 Mais tarde</a>
-
-            <div id="areaDevocional" style="display: none; margin-top: 10px;">
-                <div class="mensagem" id="versiculoDoDia">
-                    <!-- Versículo carregado automaticamente -->
-                </div>
-                <a href="https://www.youtube.com/@QFG_Curitiba" target="_blank" class="btn-opcao">🎥 Assista mensagens</a>
-            </div>
+        <div class="horarios">
+          <div class="vidro horario revelar"><time>19:00</time><div><h3>Culto da Família</h3><p>Louvor, Palavra e comunhão</p></div><span class="dia-sem">Domingo</span></div>
+          <div class="vidro horario revelar"><time>20:00</time><div><h3>Quarta de Milagres</h3><p>Fé, oração e cura divina</p></div><span class="dia-sem">Quarta</span></div>
+          <div class="vidro horario revelar"><time>18:00</time><div><h3>Escola Bíblica</h3><p>Estudo sistemático das Escrituras</p></div><span class="dia-sem">Sábado</span></div>
+          <div class="vidro horario revelar"><time>20:00</time><div><h3>Inconformados</h3><p>“Não vos conformeis com este mundo” — Rm 12:2</p></div><span class="dia-sem">Sábado</span></div>
         </div>
-    </div>
+        <p class="centro" style="margin-top:26px"><a class="btn btn-vidro" href="agenda.html">Ver agenda completa do mês</a></p>
+      </div>
+    </section>
 
-    <script>
-        // === FUNÇÕES DA JANELA POPUP DE IMAGEM ===
-        function abrirImagem(caminho) {
-            document.getElementById('imagemAmpliada').src = caminho;
-            document.getElementById('popupImagem').style.display = 'flex';
-            document.body.style.overflow = 'hidden'; // trava rolagem
-        }
-        function fecharPopupImagem() {
-            document.getElementById('popupImagem').style.display = 'none';
-            document.getElementById('imagemAmpliada').src = '';
-            document.body.style.overflow = 'auto'; // libera rolagem
-        }
-        // Tecla ESC fecha a imagem
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') fecharPopupImagem();
-        });
+    <!-- ===== PALAVRA DO DIA ===== -->
+    <section class="secao" style="padding-top:0">
+      <div class="conteudo">
+        <div class="vidro palavra revelar" data-versiculo>
+          <span class="rotulo">Palavra para hoje</span>
+          <blockquote></blockquote>
+          <cite></cite>
+        </div>
+      </div>
+    </section>
 
-        // Lista reserva de versículos (se a API falhar, usa esses)
-        const versiculosReserva = [
-            '"Porque eu bem sei os pensamentos que tenho a vosso respeito, diz o Senhor; pensamentos de paz, e não de mal, para vos dar o fim que esperais."<br><em>Jeremias 29:11</em>',
-            '"Mas a Deus agradecemos, que nos dá a vitória por nosso Senhor Jesus Cristo."<br><em>1 Coríntios 15:57</em>',
-            '"E eis que eu estou convosco todos os dias, até a consumação dos séculos."<br><em>Mateus 28:20</em>',
-            '"O Senhor é o meu pastor, nada me faltará."<br><em>Salmos 23:1</em>',
-            '"Porque Deus amou o mundo de tal maneira que deu o seu Filho Unigênito, para que todo aquele que nele crer não pereça, mas tenha a vida eterna."<br><em>João 3:16</em>'
-        ];
+    <!-- ===== CHAMADA ===== -->
+    <section class="secao" style="padding-top:0">
+      <div class="conteudo">
+        <div class="vidro chamada revelar">
+          <div>
+            <h2>Semeie no Reino de Deus</h2>
+            <p>“Cada um contribua segundo propôs no seu coração; não com tristeza, ou por necessidade; porque Deus ama ao que dá com alegria.” — 2 Coríntios 9:7</p>
+          </div>
+          <div class="botoes">
+            <a class="btn btn-ouro" href="dizimos.html">Dízimos e ofertas</a>
+            <a class="btn btn-vidro" href="https://wa.me/5541997721943" target="_blank" rel="noopener">Fale conosco</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-        function pegarVersiculoReserva() {
-            const hoje = new Date();
-            const diaDoAno = Math.ceil((hoje - new Date(hoje.getFullYear(), 0, 0)) / 86400000);
-            return versiculosReserva[diaDoAno % versiculosReserva.length];
-        }
-
-        function abrirChat() {
-            document.getElementById('caixaChat').style.display = 'flex';
-        }
-        function fecharChat() {
-            document.getElementById('caixaChat').style.display = 'none';
-        }
-
-        function mostrarDevocional(e) {
-            e.preventDefault();
-            const elemento = document.getElementById('versiculoDoDia');
-
-            // Usa API gratuita ABíbliaDigital
-            fetch('https://www.abibliadigital.com.br/api/verses/nvi/random')
-                .then(resp => resp.json())
-                .then(dados => {
-                    elemento.innerHTML = `<strong>✨ Palavra para hoje:</strong><br><br>"${dados.text}"<br><em>${dados.book.name} ${dados.chapter}:${dados.number}</em>`;
-                })
-                .catch(() => {
-                    // Se API falhar, usa a lista reserva
-                    elemento.innerHTML = `<strong>✨ Palavra para hoje:</strong><br><br>` + pegarVersiculoReserva();
-                });
-
-            document.getElementById('areaDevocional').style.display = 'block';
-        }
-    </script>
+  <footer id="rodape"></footer>
+  <script src="js/site.js"></script>
 </body>
 </html>
